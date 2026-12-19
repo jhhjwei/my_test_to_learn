@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小商家建站成本计算器 | Global to China</title>
+<style>:root{color-scheme:light;font-family:system-ui,sans-serif;color:#162c26;background:#eff5ef}body{margin:0}main{max-width:740px;margin:auto;padding:32px 18px}h1{font-size:clamp(2rem,6vw,3.4rem);margin:16px 0}p{line-height:1.7}section{background:white;border-radius:20px;padding:24px;margin:20px 0}form,dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:15px}label{display:grid;gap:7px}input,button{font:inherit;padding:10px;border:1px solid #9aafa2;border-radius:8px;min-width:0}button{background:#194f3f;color:#fff;cursor:pointer}dd{margin:4px 0;font-size:1.5rem;font-weight:700}a{color:#175b47}</style>
+<main><header><strong>Global to China</strong><h1>建一个能接询盘的官网，两年要花多少钱？</h1><p>把建站套餐、域名和维护的报价填进来，分别看首年和续费。金额只在浏览器里计算。</p></header>
+<section><h2>两年成本计算器</h2><form id="cost">
+<label>首年套餐（元）<input name="first" type="number" min="0" max="100000000" step=".01" required></label>
+<label>次年套餐（元）<input name="renew" type="number" min="0" max="100000000" step=".01" required></label>
+<label>首年域名（元）<input name="domainFirst" type="number" min="0" max="100000000" step=".01" required></label>
+<label>次年域名（元）<input name="domainRenew" type="number" min="0" max="100000000" step=".01" required></label>
+<label>每年维护及其他费用（元）<input name="extras" type="number" min="0" max="100000000" step=".01" required></label>
+<button type="submit">计算</button></form>
+<dl id="result" hidden aria-live="polite" style="display:none"><div><dt>首年</dt><dd id="year1"></dd></div><div><dt>次年</dt><dd id="year2"></dd></div><div><dt>两年总计</dt><dd id="total"></dd></div></dl></section>
+<section><h2>开通前问三个问题</h2><ol><li>到期续费按什么价格，域名是否另计？</li><li>询盘表单、独立域名和移动端模板需要哪个版本？</li><li>停止订阅后，域名和页面内容能否迁出？</li></ol><p>当前只有展示和联系需求时，可先用一页样稿验证需求，再决定采购。</p><p><a href="https://github.com/jhhjwei/my_test_to_learn/issues/new">提交建站需求或工具反馈</a>。GitHub 工单可能公开，请勿填写联系方式、客户信息或密钥。</p></section></main>
+<script>
+const form = document.querySelector('#cost');
+const result = document.querySelector('#result');
+const currency = new Intl.NumberFormat('zh-CN', {style: 'currency', currency: 'CNY'});
+form.addEventListener('input', () => {
+  result.hidden = true;
+  result.style.display = 'none';
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (!form.reportValidity()) return;
+  const cents = name => Math.round(form.elements.namedItem(name).valueAsNumber * 100);
+  const first = cents('first') + cents('domainFirst') + cents('extras');
+  const second = cents('renew') + cents('domainRenew') + cents('extras');
+  for (const [id, amount] of Object.entries({year1: first, year2: second, total: first + second})) {
+    document.getElementById(id).textContent = currency.format(amount / 100);
+  }
+  result.hidden = false;
+  result.style.display = 'grid';
+});
+</script></html>
